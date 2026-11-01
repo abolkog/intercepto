@@ -19,12 +19,6 @@ npm run dev
 
 3. Open Chrome and navigate to `chrome://extensions/`, enable "Developer mode", and load the unpacked extension from the `dist` directory.
 
-4. Build for production:
-
-```bash
-npm run build
-```
-
 ### Working on the landing page
 
 This is a monorepo (npm workspaces). The `site/` workspace hosts the landing
