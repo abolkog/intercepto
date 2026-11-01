@@ -134,22 +134,25 @@ export default function RuleForm({ initialRule, groups = [], onSave, onCancel }:
 
         {/* Divider container */}
         <div className="space-y-6 py-6 px-6 sm:space-y-0  sm:py-0">
-          {/* Rule name */}
-          <TextField
-            id="name"
-            label="Rule Name"
-            value={draft.name}
-            onChange={value => update('name', value)}
-            placeholder="e.g. Mock empty cart"
-          />
+          <div className="grid grid-cols-2 space-x-10">
+            {/* Rule name */}
+            <TextField
+              id="name"
+              label="Rule Name"
+              value={draft.name}
+              onChange={value => update('name', value)}
+              placeholder="e.g. Mock empty cart"
+            />
 
-          <SelectField
-            id="group"
-            label="Group"
-            value={draft.group ?? ''}
-            onChange={value => update('group', value)}
-            options={[{ label: 'No Group', value: '' }, ...groups.map(group => ({ label: group, value: group }))]}
-          />
+            {/* Rule Group */}
+            <SelectField
+              id="group"
+              label="Group"
+              value={draft.group ?? ''}
+              onChange={value => update('group', value)}
+              options={[{ label: 'No Group', value: '' }, ...groups.map(group => ({ label: group, value: group }))]}
+            />
+          </div>
 
           {/* url */}
           <TextField
@@ -213,7 +216,7 @@ export default function RuleForm({ initialRule, groups = [], onSave, onCancel }:
               <CodeMirror
                 id="responseBody"
                 value={draft.responseBody}
-                height="300px"
+                height="500px"
                 extensions={[json(), responseBodyAriaLabel]}
                 theme={aura}
                 onChange={value => update('responseBody', value)}
