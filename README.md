@@ -1,38 +1,37 @@
 <p align="center">
-  <a href="https://abolkog.github.io/intercepto/index.html" target="_blank" rel="noreferrer noopener">
-    <picture>
-      <img
-        alt="Intercepto Logo"
-        src="./src/assets/Intercepto.png"
-        width="30%"
-      />
-    </picture>
+  <a href="https://abolkog.github.io/intercepto/" target="_blank" rel="noreferrer noopener">
+    <img alt="Intercepto Logo" src="./src/assets/Intercepto.png" width="25%" />
   </a>
 </p>
 
 <p align="center"><strong>Mock any API response without touching a line of backend code.</strong></p>
 
-Intercepto is a Chrome extension for mocking API calls in the browser. It matches
-requests by URL and HTTP method, then returns custom status codes and response
-bodies directly from extension rules.
-
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/intercepto/mdgonajbjgpgemlcocmkdjegoplalbfo"><strong>Get The Extension</strong></a> ·
-  <a href="https://abolkog.github.io/intercepto/"><strong>Home Page</strong></a> ·
-  <a href="https://github.com/abolkog/intercepto/issues/new/choose"><strong>Report a bug</strong></a>
+  Free, open source, and 100% local. Built by a developer, for developers.
 </p>
 
 <p align="center">
-    <picture>
-      <img
-        alt="Intercepto"
-        src="./assets/ui-sample.png" />
-    </picture>
+  <a href="https://chromewebstore.google.com/detail/intercepto/mdgonajbjgpgemlcocmkdjegoplalbfo"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/mdgonajbjgpgemlcocmkdjegoplalbfo" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/abolkog/intercepto" /></a>
+</p>
+
+Intercepto is a Chrome extension for mocking API calls in the browser. It matches
+requests by URL and HTTP method, then returns the status code, headers, body, and
+delay you define, straight from extension rules.
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/intercepto/mdgonajbjgpgemlcocmkdjegoplalbfo"><strong>Get the Extension</strong></a> ·
+  <a href="https://abolkog.github.io/intercepto/"><strong>Home Page</strong></a> ·
+  <a href="https://github.com/abolkog/intercepto/issues/new/choose"><strong>Report a Bug</strong></a>
+</p>
+
+<p align="center">
+  <img alt="Intercepto" src="./assets/demo.gif" />
 </p>
 
 ## Quick start
 
-1. Install Intercepto from the <a href="https://chromewebstore.google.com/detail/intercepto/mdgonajbjgpgemlcocmkdjegoplalbfo" target="_blank" rel="noreferrer noopener">Chrome Web Store</a> .
+1. Install Intercepto from the [Chrome Web Store](https://chromewebstore.google.com/detail/intercepto/mdgonajbjgpgemlcocmkdjegoplalbfo).
 2. Create a rule, or hit **Record** and create one from a real request.
 3. Toggle the rule on and reload your page.
 
@@ -40,25 +39,30 @@ bodies directly from extension rules.
 
 | Feature                          | What it does                                                                                            |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 🎯 Rule-Based Matching           | Match requests by URL pattern and HTTP method                                                           |
-| 🧾 Custom Responses              | Return any status code (200, 404, 500…) with JSON bodies, so you can test success and error states      |
-| 🎥 Record & Create from Requests | Capture real traffic and turn any response into a rule — prefilled URL, method, status, and body        |
+| 🎥 Record & Create from Requests | Capture real traffic and turn any response into a rule, with URL, method, status, and body prefilled    |
+| 🎯 Rule-Based Matching           | Match requests by URL substring and HTTP method                                                         |
+| 🧾 Custom Responses              | Return any status code (200, 404, 500…) with a JSON body, so you can test success and error states      |
+| 🧩 Custom Headers                | Set response headers on any mock (Content-Type, Cache-Control, pagination headers, and more)            |
+| ⏱️ Response Delay                | Delay any mocked response to test loading states, spinners, and timeouts                                |
 | 🗂️ Rule Groups / Scenarios       | Organize rules into named groups and toggle a whole state (e.g. "logged out", "payment failed") at once |
-| ⏱️ Response Delay                | Add a delay to any mocked response to test loading states, spinners, and timeouts                       |
 | 📋 Duplicate Rules               | Clone a rule in one click and tweak it, e.g. the same endpoint with a 200 and then a 500                |
-| 🧩 Custom Headers                | Set response headers on your mocks (add once shipped)                                                   |
 | 🔁 Import & Export               | Export rules as a file so teammates can import them and reproduce the exact mock state                  |
 | 🌐 Fetch & XHR Support           | Works with page requests made through fetch and XMLHttpRequest                                          |
-| 🖥️ Popup & Options UI            | Manage all your rules from a simple, dedicated UI                                                       |
 
 ## Why developers pick Intercepto
 
 - 🎯 **Capture, Don't Guess:** Build mocks from requests your app actually made, so the payload shape matches the real API instead of drifting from it.
-- 🧪 **Test the Unhappy Paths:** Simulate slow responses and server errors on demand, without waiting for your backend to fail.
+- 🧪 **Test the Unhappy Paths:** Simulate slow responses, error codes, and custom headers on demand, without waiting for your backend to fail.
 - 🤝 **Easy to Share:** Export your rules and hand QA or a teammate the exact state you're testing against.
-- 🔒 **Everything Stays Local:** No accounts, no cloud sync. Your rules live in your browser.
-- ⚡ **Lightweight & Fast:** No servers to run, no proxies to configure. Just create a rule and go.
-- 🆓 **Free & Open Source:** No tiers, no limits, no paywalls. Ever.
+- 🔒 **Everything Stays Local:** No accounts, no cloud sync, no tracking. Your rules live in your browser and nothing leaves it.
+- 🆓 **Free & Open Source:** MIT licensed, no tiers, no limits, no paywalls. Read the code, fork it, or send a PR.
+
+## Privacy & permissions
+
+Intercepto needs access to page requests so it can match them and return your mocked
+responses. Rules are stored in your browser's local extension storage. Nothing is
+sent to any server, and there are no accounts or analytics. Don't take our word for
+it: the whole extension is in this repo.
 
 ## Contributing
 
