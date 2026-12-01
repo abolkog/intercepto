@@ -25,6 +25,7 @@ export default function useRules() {
       method: rule.method,
       statusCode: rule.statusCode,
       responseBody: rule.responseBody,
+      responseHeaders: rule.responseHeaders ?? {},
       delayMs: rule.delayMs,
     };
     await addRule(newRule);

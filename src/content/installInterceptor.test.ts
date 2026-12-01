@@ -54,6 +54,26 @@ describe('installInterceptor', () => {
     );
   });
 
+  test('applies configured response headers to mocked fetch and XHR responses', async () => {
+    const rule = { ...mockRule, responseHeaders: { 'x-request-id': 'abc-123', 'content-type': 'text/custom' } };
+    dispatchRulesUpdate([rule]);
+
+    const fetchResponse = await window.fetch('https://api.tvmaze.com/shows/431/cast', { method: 'GET' });
+    expect(fetchResponse.headers.get('x-request-id')).toBe('abc-123');
+    expect(fetchResponse.headers.get('content-type')).toBe('text/custom');
+
+    const xhr = new XMLHttpRequest();
+    const loadEndPromise = new Promise<void>(resolve => {
+      xhr.onloadend = () => resolve();
+    });
+    xhr.open('GET', 'https://api.tvmaze.com/shows/431/cast');
+    xhr.send();
+    await loadEndPromise;
+
+    expect(xhr.getResponseHeader('x-request-id')).toBe('abc-123');
+    expect(xhr.getResponseHeader('content-type')).toBe('text/custom');
+  });
+
   test('falls back to native fetch when no rule matches', async () => {
     const response = await window.fetch('https://api.tvmaze.com/people/1', { method: 'GET' });
 

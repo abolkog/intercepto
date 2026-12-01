@@ -87,6 +87,7 @@ export default function CaptureRequestsPage() {
       statusCode: request.statusCode ?? 200,
       delayMs: 0,
       responseBody: defaultResponseBody(request.responseBody),
+      responseHeaders: {},
     };
 
     setCreatingRequestId(requestId);

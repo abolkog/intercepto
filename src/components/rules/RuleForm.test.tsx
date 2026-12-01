@@ -79,4 +79,20 @@ describe('RuleForm', () => {
     expect(screen.getByText('Edit rule')).toBeTruthy();
     expect((screen.getByLabelText('Rule Name') as HTMLInputElement).value).toBe('Mock tv shows');
   });
+
+  test('defaults to the body tab and saves edited response headers', () => {
+    const { onSave } = renderForm();
+
+    expect(screen.getByRole('tab', { name: 'Body' }).getAttribute('aria-selected')).toBe('true');
+    fireEvent.click(screen.getByRole('tab', { name: 'Headers' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add header' }));
+    fireEvent.change(screen.getByLabelText('Header name'), { target: { value: 'X-Request-Id' } });
+    fireEvent.change(screen.getByLabelText('Value'), { target: { value: 'abc-123' } });
+
+    fireEvent.change(screen.getByLabelText('Rule Name'), { target: { value: 'Header mock' } });
+    fireEvent.change(screen.getByLabelText('URL Contains'), { target: { value: '/headers' } });
+    fireEvent.click(getSaveButton());
+
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ responseHeaders: { 'x-request-id': 'abc-123' } }));
+  });
 });

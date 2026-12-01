@@ -42,6 +42,12 @@ export function installInterceptor(): void {
     }
   };
 
+  const getMockResponseHeaders = (body: string, customHeaders?: Record<string, string>): Headers => {
+    const headers = new Headers({ 'content-type': getContentType(body) });
+    Object.entries(customHeaders ?? {}).forEach(([name, value]) => headers.set(name, value));
+    return headers;
+  };
+
   const notifyRuleMatched = (rule: Rule): void => {
     if (!rule.showNotifications) return;
     const message: Extract<InterceptoMessage, { type: typeof INTERCEPTO_RULE_MATCHED }> = {
@@ -141,13 +147,12 @@ export function installInterceptor(): void {
     }
 
     const body = matchedRule.responseBody ?? '';
+    const headers = getMockResponseHeaders(body, matchedRule.responseHeaders);
     notifyRequestCaptured(url, method, 'fetch', true, matchedRule.statusCode, body, matchedRule.name);
 
     return new Response(body, {
       status: matchedRule.statusCode,
-      headers: {
-        'content-type': getContentType(body),
-      },
+      headers,
     });
   };
 
@@ -191,7 +196,7 @@ export function installInterceptor(): void {
     notifyRuleMatched(matchedRule);
 
     const responseBody = matchedRule.responseBody ?? '';
-    const contentType = getContentType(responseBody);
+    const responseHeaders = getMockResponseHeaders(responseBody, matchedRule.responseHeaders);
 
     Object.defineProperties(this, {
       readyState: { configurable: true, get: () => 4 },
@@ -203,8 +208,14 @@ export function installInterceptor(): void {
       responseXML: { configurable: true, get: () => null },
     });
 
-    this.getAllResponseHeaders = () => `content-type: ${contentType}\r\n`;
-    this.getResponseHeader = (name: string) => (name.toLowerCase() === 'content-type' ? contentType : null);
+    this.getAllResponseHeaders = () => {
+      let serialized = '';
+      responseHeaders.forEach((value, name) => {
+        serialized += `${name}: ${value}\r\n`;
+      });
+      return serialized;
+    };
+    this.getResponseHeader = (name: string) => responseHeaders.get(name);
 
     const dispatchMockEvents = () => {
       this.dispatchEvent(new Event('readystatechange'));

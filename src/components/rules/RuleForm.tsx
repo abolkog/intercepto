@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DialogTitle } from '@headlessui/react';
-import { XMarkIcon, XCircleIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon, XCircleIcon, CodeBracketIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
 import { aura } from '@uiw/codemirror-theme-aura';
@@ -30,6 +30,7 @@ const emptyDraft: RuleDraft = {
   statusCode: 200,
   delayMs: 0,
   responseBody: '{\n  \n}',
+  responseHeaders: {},
 };
 
 const responseBodyAriaLabel = EditorView.contentAttributes.of({ 'aria-label': 'Response Body' });
@@ -37,6 +38,10 @@ const responseBodyAriaLabel = EditorView.contentAttributes.of({ 'aria-label': 'R
 export default function RuleForm({ initialRule, groups = [], onSave, onCancel }: RuleFormProps) {
   const [draft, setDraft] = useState<RuleDraft>(
     initialRule ? { ...initialRule, group: initialRule.group ?? '' } : emptyDraft,
+  );
+  const [activeResponseTab, setActiveResponseTab] = useState<'body' | 'headers'>('body');
+  const [headerRows, setHeaderRows] = useState(() =>
+    Object.entries(initialRule?.responseHeaders ?? {}).map(([name, value]) => ({ name, value })),
   );
   const [error, setError] = useState<string | null>(null);
   const isEditing = !!initialRule;
@@ -61,11 +66,28 @@ export default function RuleForm({ initialRule, groups = [], onSave, onCancel }:
 
     if (!formatBody()) return;
 
+    const headers = new Headers();
+    try {
+      headerRows.forEach(({ name, value }) => {
+        const trimmedName = name.trim();
+        if (trimmedName) headers.set(trimmedName, value);
+      });
+    } catch {
+      setError('Response headers contain an invalid name or value');
+      return;
+    }
+
+    const responseHeaders: Record<string, string> = {};
+    headers.forEach((value, name) => {
+      responseHeaders[name] = value;
+    });
+
     const group = draft.group?.trim();
     onSave({
       ...draft,
       name: draft.name.trim() || draft.urlMatch,
       group: group ? group : undefined,
+      responseHeaders,
     });
   };
 
@@ -200,28 +222,126 @@ export default function RuleForm({ initialRule, groups = [], onSave, onCancel }:
             />
           </div>
 
-          {/* response body */}
+          {/* response body and headers */}
           <div className="space-y-2 py-4 ">
-            <div className="flex items-center justify-between">
-              <label htmlFor="responseBody" className="block text-sm font-medium text-gray-400">
-                Response Body
-              </label>
-              <Tooltip content="Format JSON" position="left">
-                <button type="button" onClick={formatBody} className="cursor-pointer" aria-label="Format JSON">
-                  <CodeBracketIcon className="size-4 text-white" />
+            <div role="tablist" aria-label="Mock response" className="flex items-center gap-1 border-b border-white/10">
+              <button
+                id="response-body-tab"
+                type="button"
+                role="tab"
+                aria-selected={activeResponseTab === 'body'}
+                aria-controls="response-body-panel"
+                onClick={() => setActiveResponseTab('body')}
+                className={`border-b-2 px-3 py-2 text-sm font-medium ${activeResponseTab === 'body' ? 'border-purple-400 text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
+              >
+                Body
+              </button>
+              <button
+                id="response-headers-tab"
+                type="button"
+                role="tab"
+                aria-selected={activeResponseTab === 'headers'}
+                aria-controls="response-headers-panel"
+                onClick={() => setActiveResponseTab('headers')}
+                className={`border-b-2 px-3 py-2 text-sm font-medium ${activeResponseTab === 'headers' ? 'border-purple-400 text-white' : 'border-transparent text-gray-400 hover:text-white'}`}
+              >
+                Headers
+              </button>
+            </div>
+            {activeResponseTab === 'body' ? (
+              <div id="response-body-panel" role="tabpanel" aria-labelledby="response-body-tab">
+                <div className="flex items-center justify-between py-2">
+                  <label htmlFor="responseBody" className="block text-sm font-medium text-gray-400">
+                    Response Body
+                  </label>
+                  <Tooltip content="Format JSON" position="left">
+                    <button type="button" onClick={formatBody} className="cursor-pointer" aria-label="Format JSON">
+                      <CodeBracketIcon className="size-4 text-white" />
+                    </button>
+                  </Tooltip>
+                </div>
+                <div className="text-sm">
+                  <CodeMirror
+                    id="responseBody"
+                    value={draft.responseBody}
+                    height="500px"
+                    extensions={[json(), responseBodyAriaLabel]}
+                    theme={aura}
+                    onChange={value => update('responseBody', value)}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div
+                id="response-headers-panel"
+                role="tabpanel"
+                aria-labelledby="response-headers-tab"
+                className="space-y-3 py-3"
+              >
+                {headerRows.map((row, index) => (
+                  <div key={index} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
+                    <div>
+                      <label
+                        htmlFor={`response-header-name-${index}`}
+                        className="block text-xs font-medium text-gray-400"
+                      >
+                        Header name
+                      </label>
+                      <input
+                        id={`response-header-name-${index}`}
+                        value={row.name}
+                        onChange={event =>
+                          setHeaderRows(rows =>
+                            rows.map((item, rowIndex) =>
+                              rowIndex === index ? { ...item, name: event.target.value } : item,
+                            ),
+                          )
+                        }
+                        placeholder="Cache-Control"
+                        className="mt-1 block w-full rounded-md bg-white/5 px-3 py-2 text-sm text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus-visible:outline-2 focus-visible:outline-purple-500"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor={`response-header-value-${index}`}
+                        className="block text-xs font-medium text-gray-400"
+                      >
+                        Value
+                      </label>
+                      <input
+                        id={`response-header-value-${index}`}
+                        value={row.value}
+                        onChange={event =>
+                          setHeaderRows(rows =>
+                            rows.map((item, rowIndex) =>
+                              rowIndex === index ? { ...item, value: event.target.value } : item,
+                            ),
+                          )
+                        }
+                        placeholder="no-cache"
+                        className="mt-1 block w-full rounded-md bg-white/5 px-3 py-2 text-sm text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus-visible:outline-2 focus-visible:outline-purple-500"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setHeaderRows(rows => rows.filter((_, rowIndex) => rowIndex !== index))}
+                      className="mb-1 rounded p-2 text-gray-400 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-500"
+                      aria-label={`Remove header ${row.name || index + 1}`}
+                    >
+                      <TrashIcon aria-hidden="true" className="size-4" />
+                    </button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setHeaderRows(rows => [...rows, { name: '', value: '' }])}
+                  className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-purple-300 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-500"
+                >
+                  <PlusIcon aria-hidden="true" className="size-4" />
+                  Add header
                 </button>
-              </Tooltip>
-            </div>
-            <div className="text-sm">
-              <CodeMirror
-                id="responseBody"
-                value={draft.responseBody}
-                height="500px"
-                extensions={[json(), responseBodyAriaLabel]}
-                theme={aura}
-                onChange={value => update('responseBody', value)}
-              />
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Enable/Disable */}

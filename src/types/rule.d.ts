@@ -11,6 +11,7 @@ export type Rule = {
   statusCode: number;
   delayMs: number;
   responseBody: string;
+  responseHeaders?: Record<string, string>;
   createdAt: number;
   updatedAt: number;
 };

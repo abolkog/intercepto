@@ -66,6 +66,16 @@ export function validateRuleDraft(data: unknown, index: number): { draft: RuleDr
     return { error: `Entry ${index} ("${d.name}"): missing or invalid "responseBody"` };
   }
 
+  if (
+    d.responseHeaders !== undefined &&
+    (typeof d.responseHeaders !== 'object' ||
+      d.responseHeaders === null ||
+      Array.isArray(d.responseHeaders) ||
+      Object.values(d.responseHeaders).some(value => typeof value !== 'string'))
+  ) {
+    return { error: `Entry ${index} ("${d.name}"): invalid "responseHeaders"` };
+  }
+
   const delayMs = (d.delayMs as number) ?? 0;
   const group = typeof d.group === 'string' ? trimToUndefined(d.group) : undefined;
 
@@ -79,6 +89,7 @@ export function validateRuleDraft(data: unknown, index: number): { draft: RuleDr
       method: d.method as RuleDraft['method'],
       statusCode: d.statusCode as number,
       responseBody: d.responseBody,
+      responseHeaders: (d.responseHeaders as Record<string, string> | undefined) ?? {},
       delayMs,
     },
   };

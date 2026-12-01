@@ -103,6 +103,7 @@ describe('useRules', () => {
       method: original.method,
       statusCode: original.statusCode,
       responseBody: original.responseBody,
+      responseHeaders: original.responseHeaders ?? {},
       delayMs: original.delayMs,
     });
     expect(draftArg).not.toHaveProperty('id');

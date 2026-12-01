@@ -9,6 +9,7 @@ export const mockRule: Rule = {
   method: 'GET',
   statusCode: 200,
   responseBody: '{"ok":true}',
+  responseHeaders: {},
   createdAt: 1,
   updatedAt: 1,
   delayMs: 0,
@@ -22,5 +23,6 @@ export const mockRuleDraft: RuleDraft = {
   method: 'GET',
   statusCode: 200,
   responseBody: '{"items":[]}',
+  responseHeaders: {},
   delayMs: 0,
 };
