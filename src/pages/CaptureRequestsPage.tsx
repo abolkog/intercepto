@@ -46,7 +46,6 @@ export default function CaptureRequestsPage() {
   const { requests } = useCapturedRequests();
   const navigate = useNavigate();
 
-  const [creatingRequestId, setCreatingRequestId] = useState<string | null>(null);
   const [urlFilter, setUrlFilter] = useState('');
   const [methodFilter, setMethodFilter] = useState('ALL');
   const [selectedRequest, setSelectedRequest] = useState<CapturedRequest | undefined>(undefined);
@@ -90,7 +89,6 @@ export default function CaptureRequestsPage() {
       responseHeaders: {},
     };
 
-    setCreatingRequestId(requestId);
     try {
       const createdRule = await addRule(ruleDraft);
       await chrome.storage.local.set({
@@ -98,7 +96,7 @@ export default function CaptureRequestsPage() {
       });
       navigate('/');
     } finally {
-      setCreatingRequestId(null);
+      //
     }
   };
 
@@ -129,12 +127,7 @@ export default function CaptureRequestsPage() {
         </div>
       </div>
 
-      <RequestsTable
-        requests={filteredRequests}
-        onCreateRule={createAndEditRuleFromRequest}
-        creatingRequestId={creatingRequestId}
-        onSelectRequest={request => setSelectedRequest(request)}
-      />
+      <RequestsTable requests={filteredRequests} onSelectRequest={request => setSelectedRequest(request)} />
 
       <PreviewModal
         onClose={() => setSelectedRequest(undefined)}
