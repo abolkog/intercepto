@@ -1,3 +1,15 @@
+# [1.5.0](https://github.com/abolkog/intercepto/compare/v1.4.1...v1.5.0) (2026-12-02)
+
+### Bug Fixes
+
+- **ext:** fix invalid props passed to request table ([b76375b](https://github.com/abolkog/intercepto/commit/b76375b72b8ac19f4c4f4a31a549c244365154df))
+
+### Features
+
+- **ext:** add response preview to the capture page ([3dbd177](https://github.com/abolkog/intercepto/commit/3dbd17755ba6b9fb56eb548adaf9b8c5bc18900f))
+- **ext:** add support for response headers in rule management ([40f7798](https://github.com/abolkog/intercepto/commit/40f7798f413ef271485517cf0290ad24b579ba38))
+- **site:** add Features section and enhance navigation; update styles and content across multiple components ([0b16df1](https://github.com/abolkog/intercepto/commit/0b16df1fb31a2161be8427c537c0812a1feecd89))
+
 ## [1.4.1](https://github.com/abolkog/intercepto/compare/v1.4.0...v1.4.1) (2026-10-08)
 
 ### Bug Fixes
