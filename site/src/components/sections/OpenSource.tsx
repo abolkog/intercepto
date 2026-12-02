@@ -5,11 +5,7 @@ import { GITHUB_REPO } from '@/constants';
 
 export default function OpenSource() {
   return (
-    <section
-      id="open-source"
-      className="scroll-mt-20 border-y border-white/08 bg-[#0b1729]/70"
-      data-testid="section-open-source"
-    >
+    <section id="open-source" className="scroll-mt-20 border-y border-white/08" data-testid="section-open-source">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-[1fr_.8fr] lg:px-8">
         <div>
           <div className="mb-5 flex items-center gap-3">

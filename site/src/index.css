@@ -139,9 +139,10 @@
       linear-gradient(rgba(170, 194, 255, 0.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(170, 194, 255, 0.035) 1px, transparent 1px);
     background-size:
-      100% 100%,
+      100% 900px,
       48px 48px,
       48px 48px;
+    background-repeat: no-repeat, repeat, repeat;
   }
 
   .glass-nav {

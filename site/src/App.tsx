@@ -1,6 +1,6 @@
 import Header from '@/components/Header';
 import Logo from '@/components/Logo';
-import { Compatibility, Hero, Install, OpenSource, Workflow } from '@/components/sections';
+import { Compatibility, Features, Hero, Install, OpenSource, Workflow } from '@/components/sections';
 
 function App() {
   return (
@@ -9,6 +9,8 @@ function App() {
 
       <main id="top">
         <Hero />
+
+        <Features />
 
         <Workflow />
 

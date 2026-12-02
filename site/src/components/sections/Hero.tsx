@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { PlayIcon, BoltIcon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/solid';
-import { ShieldCheckIcon, CodeBracketSquareIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
+import {
+  ShieldCheckIcon,
+  CodeBracketSquareIcon,
+  ExclamationCircleIcon,
+  CheckCircleIcon,
+} from '@heroicons/react/24/outline';
 import { scrollTo } from '@/util';
 import GetExtensionButton from '../GetExtensionButton';
 import Logo from '../Logo';
@@ -261,18 +266,18 @@ export default function Hero() {
             data-testid="badge-open-source"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#8cf2b4]" />
-            Open-source request control for frontend teams
+            Free and open source · Built for frontend devs and QA
           </div>
           <h1 className="hero-title max-w-xl font-display text-white" data-testid="heading-hero">
-            Your API.
+            Mock
             <br />
-            <span className="text-[#b86bff]">Your rules.</span>
+            <span className="text-[#b86bff]">any API response</span>
             <br />
-            Your flow.
+            right in your browser.
           </h1>
           <p className="mt-7 max-w-md text-[17px] leading-7 text-slate-400" data-testid="text-hero-description">
-            Intercept real API calls in the browser and replace them with predictable responses. No server setup. No
-            waiting. Just build.
+            Record a real request, then change the status, headers, body, or delay. Test every error and edge case
+            without touching the backend. 100% local.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <GetExtensionButton label="Get Intercepto free" showIcon />
@@ -291,7 +296,7 @@ export default function Hero() {
             </span>
             <span className="h-1 w-1 rounded-full bg-slate-700" />
             <a
-              href=""
+              href="https://github.com/abolkog/intercepto?tab=MIT-1-ov-file"
               target="_blank"
               rel="noreferrer"
               data-testid="link-hero-license"
@@ -299,6 +304,9 @@ export default function Hero() {
             >
               <CodeBracketSquareIcon className="size-5 text-[#8cf2b4]" /> MIT licensed
             </a>
+            <span className="flex items-center gap-1.5">
+              <CheckCircleIcon className="size-5 text-[#8cf2b4]" /> No account
+            </span>
           </div>
         </div>
         <div className="relative lg:pt-7">

@@ -50,10 +50,10 @@ export default function Compatibility() {
   return (
     <section
       id="compatibility"
-      className="scroll-mt-20 mx-auto max-w-6xl px-5 py-24 lg:px-8 lg:py-32"
+      className="scroll-mt-20 border-y border-white/08 bg-[#0b1729]/70"
       data-testid="section-compatibility"
     >
-      <div className="grid items-start gap-14 lg:grid-cols-[.8fr_1.2fr]">
+      <div className="mx-auto grid max-w-6xl items-start gap-14 px-5 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-8 lg:py-32">
         <div>
           <p className="eyebrow mb-4 font-code text-[11px] uppercase text-[#b86bff]">Built for the browser</p>
           <h2 className="section-title font-display text-white" data-testid="heading-compatibility">
